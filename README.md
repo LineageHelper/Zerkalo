@@ -1,40 +1,28 @@
-# 🪞 Zerkalo
+<div align="center">
 
-**Mirror any part of your game window to a more convenient spot on the screen.**
+<img src="banner.svg" alt="Zerkalo" width="100%">
 
-Zerkalo (“mirror” in Russian) is a small Windows overlay written in C++. Select an area, such as a health bar or a team list, and see its live copy wherever you like.
+[![Скачать](https://img.shields.io/badge/⬇_Скачать-Zerkalo.exe-ffc400?style=for-the-badge)](https://github.com/LineageHelper/Zerkalo/raw/main/Zerkalo.exe)
 
-### ⬇️ [Download Zerkalo.exe](https://github.com/LineageHelper/Zerkalo/raw/main/Zerkalo.exe)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square) ![C++](https://img.shields.io/badge/C%2B%2B-17-00599C?style=flat-square)
 
-## ✨ Features
+</div>
 
-- **Live copies** rendered by Windows itself (DWM thumbnails)
-- **Up to 3 windows** per profile, with custom size and label
-- **Profiles** for different games or setups
-- **Hotkey per window** to show or hide it
-- **Click-through overlay** that doesn’t get in your way
-- **Tray icon**, desktop shortcut and optional start with Windows
-- **Auto-update** from this repository
+## ✨ Возможности
 
-## 🚀 Quick start
+| | | |
+|---|---|---|
+| 🪞 | **Живые копии** | до 3 окон в профиле |
+| 🔍 | **Увеличение** | с настройкой размера и резкости |
+| ⌨️ | **Клавиши** | своя на каждое окно |
+| 🗂️ | **Профили** | для разных игр |
+| 🔄 | **Автообновление** | при запуске |
 
-1. Set your game to **borderless windowed** mode.
-2. Run `Zerkalo.exe` from a folder you can write to (not `Program Files`).
-3. Switch to the game, press `Ctrl+Alt+A` and drag over the area.
-4. Move and resize the copy, then press `Ctrl+Alt+E` to lock it.
+## 🚀 Как начать
 
-## ⌨️ Hotkeys
+1. Переключите игру в режим «в окне без рамки».
+2. Скачайте и запустите программу из обычной папки (не Program Files).
+3. `Ctrl+Alt+A`: выделите область.
+4. Переместите копию и нажмите `Ctrl+Alt+E`.
 
-| Keys | Action |
-|---|---|
-| `Ctrl+Alt+A` | Select an area |
-| `Ctrl+Alt+E` | Move / lock windows |
-| `F8` | Hide / show all |
-| `Ctrl+Alt+X` | Exit |
-
-## 📝 Notes
-
-- Requires Windows 10 or 11.
-- The interface is currently in Russian.
-- Settings are stored in `%APPDATA%\Zerkalo`.
-- Zerkalo does not read game memory or modify game files. Still, check your game’s rules about overlays and use it at your own risk.
+> Правила игры насчёт сторонних программ проверьте сами.
