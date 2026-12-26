@@ -1,0 +1,41 @@
+name: build
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build
+        shell: pwsh
+        run: |
+          $old = (Get-Content version.txt -TotalCount 1).Trim()
+          $ver = "1.{0:D2}" -f ([int]$old.Split('.')[1] + 1)
+          (Get-Content src/update.h -Raw) -replace '#define APP_VERSION "[^"]*"', "#define APP_VERSION `"$ver`"" | Set-Content src/update.h -NoNewline -Encoding utf8NoBOM
+          cd src
+          windres app.rc -O coff -o app.res
+          if ($LASTEXITCODE) { exit 1 }
+          g++ zerkalo.cpp app.res -o ../Zerkalo.exe -O3 -s -static -mwindows -municode -DUNICODE -D_UNICODE -ldwmapi -lgdi32 -luser32 -lshell32 -lole32 -luuid -lgdiplus -lwinhttp -ladvapi32
+          if ($LASTEXITCODE) { exit 1 }
+          cd ..
+          $hash = (Get-FileHash Zerkalo.exe -Algorithm SHA256).Hash.ToLower()
+          "$ver`n$hash" | Out-File -Encoding ascii version.txt
+      - name: Publish
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Zerkalo.exe version.txt
+          git commit -m "Build $(head -n1 version.txt | tr -d '\r')"
+          git checkout -- src
+          git pull --rebase
+          git push
